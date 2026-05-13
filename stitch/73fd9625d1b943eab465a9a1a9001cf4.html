@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BLOCK_ARCHIVE - Game Over</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "on-surface": "#e0e3e5",
+                      "inverse-surface": "#e0e3e5",
+                      "on-tertiary": "#472a00",
+                      "on-tertiary-container": "#5c3800",
+                      "on-error-container": "#ffdad6",
+                      "surface-dim": "#101415",
+                      "secondary-container": "#3c4a5e",
+                      "tertiary-container": "#ef9900",
+                      "surface-tint": "#4ae176",
+                      "on-primary-container": "#004b1e",
+                      "on-surface-variant": "#bccbb9",
+                      "surface-variant": "#323537",
+                      "surface": "#101415",
+                      "on-secondary": "#233144",
+                      "secondary": "#b9c7e0",
+                      "on-primary-fixed-variant": "#005321",
+                      "surface-bright": "#363a3b",
+                      "tertiary-fixed": "#ffddb8",
+                      "inverse-primary": "#006e2f",
+                      "secondary-fixed-dim": "#b9c7e0",
+                      "primary-container": "#22c55e",
+                      "surface-container-highest": "#323537",
+                      "on-secondary-fixed": "#0d1c2f",
+                      "on-tertiary-fixed": "#2a1700",
+                      "outline-variant": "#3d4a3d",
+                      "error": "#ffb4ab",
+                      "tertiary": "#ffba61",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "primary": "#4be277",
+                      "outline": "#869585",
+                      "primary-fixed-dim": "#4ae176",
+                      "on-background": "#e0e3e5",
+                      "inverse-on-surface": "#2d3133",
+                      "secondary-fixed": "#d5e3fd",
+                      "surface-container-low": "#191c1e",
+                      "background": "#101415",
+                      "on-error": "#690005",
+                      "on-secondary-container": "#abb9d2",
+                      "surface-container-high": "#272a2c",
+                      "surface-container": "#1d2022",
+                      "surface-container-lowest": "#0b0f10",
+                      "on-primary-fixed": "#002109",
+                      "on-primary": "#003915",
+                      "error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#3a485c",
+                      "primary-fixed": "#6bff8f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "gutter": "16px",
+                      "margin-mobile": "16px",
+                      "touch-target": "44px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "stats-md": [
+                              "JetBrains Mono"
+                      ],
+                      "display-score": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "stats-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-score": [
+                              "36px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md overflow-hidden relative">
+<!-- Top Navigation Placeholder (Hidden for this specific modal flow, but included for structure if needed, though strictly we should focus on the requested Canvas) -->
+<!-- The prompt says "The Game Over results screen... Dark theme with a sense of finality." This implies a full-screen overlay or focused canvas, so we suppress main nav. -->
+<!-- Main Canvas -->
+<main class="flex-grow flex items-center justify-center p-margin-mobile md:p-margin-desktop z-10 relative">
+<!-- Background Grid Decoration -->
+<div class="absolute inset-0 z-0 pointer-events-none opacity-20" style="background-image: linear-gradient(to right, #334155 1px, transparent 1px), linear-gradient(to bottom, #334155 1px, transparent 1px); background-size: 32px 32px;"></div>
+<!-- Game Over Modal Card -->
+<div class="bg-surface-container border-2 border-outline-variant rounded-DEFAULT w-full max-w-lg p-8 flex flex-col items-center shadow-[0_0_0_2px_rgba(255,180,171,0.1)] relative z-10">
+<!-- Headline -->
+<h1 class="font-display-score text-display-score text-error tracking-tighter mb-8 text-center" style="text-shadow: 0 0 10px rgba(255,180,171,0.3);">
+                GAME OVER
+            </h1>
+<!-- Score Display Box -->
+<div class="bg-surface border border-outline-variant rounded-DEFAULT w-full p-6 mb-6 flex flex-col items-center justify-center relative">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-2 tracking-widest uppercase">Final Score</span>
+<span class="font-display-score text-[48px] leading-[48px] text-primary tracking-tighter mb-2" style="text-shadow: 0 0 15px rgba(34,197,94,0.4);">
+                    1,245,890
+                </span>
+<!-- High Score Indicator -->
+<div class="flex items-center gap-1 text-primary bg-primary/10 px-3 py-1 rounded-DEFAULT border border-primary/30 mt-2">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-label-caps text-label-caps">NEW HIGH SCORE</span>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-2 gap-4 w-full mb-8">
+<!-- Lines Cleared -->
+<div class="bg-surface border border-outline-variant rounded-DEFAULT p-4 flex flex-col items-center justify-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1">LINES CLEARED</span>
+<span class="font-stats-md text-stats-md text-on-surface">142</span>
+</div>
+<!-- Max Level -->
+<div class="bg-surface border border-outline-variant rounded-DEFAULT p-4 flex flex-col items-center justify-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1">MAX LEVEL</span>
+<span class="font-stats-md text-stats-md text-on-surface">15</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="w-full flex flex-col gap-3">
+<!-- Primary Action -->
+<button class="w-full bg-transparent border border-primary text-primary font-label-caps text-label-caps py-4 px-6 rounded-DEFAULT hover:bg-primary hover:text-surface-dim transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">replay</span>
+                    PLAY AGAIN
+                </button>
+<div class="flex gap-3 w-full">
+<!-- Secondary Action -->
+<button class="flex-1 bg-surface-container border border-outline-variant text-on-surface font-label-caps text-label-caps py-3 px-4 rounded-DEFAULT hover:border-outline hover:text-on-surface-variant transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-outline-variant focus:ring-offset-2 focus:ring-offset-background">
+<span class="material-symbols-outlined">menu</span>
+                        MAIN MENU
+                    </button>
+<!-- Share Action -->
+<button class="flex-1 bg-surface-container border border-outline-variant text-on-surface font-label-caps text-label-caps py-3 px-4 rounded-DEFAULT hover:border-outline hover:text-on-surface-variant transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-outline-variant focus:ring-offset-2 focus:ring-offset-background">
+<span class="material-symbols-outlined">share</span>
+                        SHARE SCORE
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

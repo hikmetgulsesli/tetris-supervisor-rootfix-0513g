@@ -1,0 +1,38 @@
+[
+  {
+    "screenId": "3d67aa85f81c46c18a570607381096da",
+    "name": "Game Board",
+    "type": "game",
+    "description": "Game Board (Play) screen"
+  },
+  {
+    "screenId": "5a5c7a92167049f09207bbddc19a94ba",
+    "name": "Main Menu",
+    "type": "menu",
+    "description": "Main Menu screen"
+  },
+  {
+    "screenId": "a9df654dc2634b96b3c4dbf44447be75",
+    "name": "Pause Overlay",
+    "type": "app-screen",
+    "description": "Pause Overlay screen"
+  },
+  {
+    "screenId": "73fd9625d1b943eab465a9a1a9001cf4",
+    "name": "Game Over",
+    "type": "result",
+    "description": "Game Over (Results) screen"
+  },
+  {
+    "screenId": "7d2baf4fd47d4d338382523304dc3237",
+    "name": "Controls Help",
+    "type": "app-screen",
+    "description": "Controls & Help screen"
+  },
+  {
+    "screenId": "35b12748a6364a798d95a3fff3051f75",
+    "name": "Game Options",
+    "type": "settings",
+    "description": "Game Options (Settings) screen"
+  }
+]

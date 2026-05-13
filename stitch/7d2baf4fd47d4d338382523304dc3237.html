@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BLOCK_ARCHIVE Controls</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-surface": "#e0e3e5",
+                        "inverse-surface": "#e0e3e5",
+                        "on-tertiary": "#472a00",
+                        "on-tertiary-container": "#5c3800",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#101415",
+                        "secondary-container": "#3c4a5e",
+                        "tertiary-container": "#ef9900",
+                        "surface-tint": "#4ae176",
+                        "on-primary-container": "#004b1e",
+                        "on-surface-variant": "#bccbb9",
+                        "surface-variant": "#323537",
+                        "surface": "#101415",
+                        "on-secondary": "#233144",
+                        "secondary": "#b9c7e0",
+                        "on-primary-fixed-variant": "#005321",
+                        "surface-bright": "#363a3b",
+                        "tertiary-fixed": "#ffddb8",
+                        "inverse-primary": "#006e2f",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "primary-container": "#22c55e",
+                        "surface-container-highest": "#323537",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "on-tertiary-fixed": "#2a1700",
+                        "outline-variant": "#3d4a3d",
+                        "error": "#ffb4ab",
+                        "tertiary": "#ffba61",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "primary": "#4be277",
+                        "outline": "#869585",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-background": "#e0e3e5",
+                        "inverse-on-surface": "#2d3133",
+                        "secondary-fixed": "#d5e3fd",
+                        "surface-container-low": "#191c1e",
+                        "background": "#101415",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#abb9d2",
+                        "surface-container-high": "#272a2c",
+                        "surface-container": "#1d2022",
+                        "surface-container-lowest": "#0b0f10",
+                        "on-primary-fixed": "#002109",
+                        "on-primary": "#003915",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "primary-fixed": "#6bff8f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "touch-target": "44px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": [
+                            "Hanken Grotesk"
+                        ],
+                        "stats-md": [
+                            "JetBrains Mono"
+                        ],
+                        "display-score": [
+                            "JetBrains Mono"
+                        ],
+                        "body-md": [
+                            "Hanken Grotesk"
+                        ],
+                        "label-caps": [
+                            "JetBrains Mono"
+                        ]
+                    },
+                    "fontSize": {
+                        "headline-lg": [
+                            "24px",
+                            {
+                                "lineHeight": "32px",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "stats-md": [
+                            "18px",
+                            {
+                                "lineHeight": "24px",
+                                "fontWeight": "500"
+                            }
+                        ],
+                        "display-score": [
+                            "36px",
+                            {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "body-md": [
+                            "16px",
+                            {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "label-caps": [
+                            "12px",
+                            {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "600"
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-unit h-touch-target bg-surface dark:bg-surface border-b border-outline-variant flat no shadows docked full-width top-0 z-50">
+<div class="flex items-center gap-4">
+<button aria-label="Back" class="text-primary dark:text-primary hover:text-primary-fixed-dim transition-colors active:scale-95 transition-transform duration-150 flex items-center justify-center w-touch-target h-touch-target">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="font-display-score text-display-score text-primary tracking-tighter">BLOCK_ARCHIVE</div>
+</div>
+<div class="flex items-center gap-2">
+<!-- Trailing actions suppressed for sub-page -->
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center p-margin-mobile md:p-margin-desktop gap-8 max-w-5xl mx-auto w-full">
+<!-- Header -->
+<div class="text-center mb-4">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Controls &amp; Rules</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Master the mechanics of BLOCK_ARCHIVE.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+<!-- KEYBOARD Card -->
+<section class="bg-surface-container rounded-DEFAULT border border-outline-variant p-6 flex flex-col gap-6">
+<div class="flex items-center gap-3 border-b border-outline-variant pb-3">
+<span class="material-symbols-outlined text-primary" data-icon="keyboard">keyboard</span>
+<h2 class="font-label-caps text-label-caps text-on-surface">KEYBOARD</h2>
+</div>
+<ul class="flex flex-col gap-4">
+<li class="flex justify-between items-center">
+<div class="font-body-md text-body-md text-on-surface-variant">Move Left/Right</div>
+<div class="flex gap-2">
+<span class="inline-flex items-center justify-center w-8 h-8 border border-outline-variant rounded-DEFAULT bg-surface font-stats-md text-stats-md text-primary">←</span>
+<span class="inline-flex items-center justify-center w-8 h-8 border border-outline-variant rounded-DEFAULT bg-surface font-stats-md text-stats-md text-primary">→</span>
+</div>
+</li>
+<li class="flex justify-between items-center">
+<div class="font-body-md text-body-md text-on-surface-variant">Soft Drop</div>
+<div class="flex gap-2">
+<span class="inline-flex items-center justify-center w-8 h-8 border border-outline-variant rounded-DEFAULT bg-surface font-stats-md text-stats-md text-primary">↓</span>
+</div>
+</li>
+<li class="flex justify-between items-center">
+<div class="font-body-md text-body-md text-on-surface-variant">Rotate Left/Right</div>
+<div class="flex gap-2">
+<span class="inline-flex items-center justify-center w-8 h-8 border border-outline-variant rounded-DEFAULT bg-surface font-stats-md text-stats-md text-primary">Z</span>
+<span class="inline-flex items-center justify-center w-8 h-8 border border-outline-variant rounded-DEFAULT bg-surface font-stats-md text-stats-md text-primary">↑</span>
+</div>
+</li>
+<li class="flex justify-between items-center">
+<div class="font-body-md text-body-md text-on-surface-variant">Hard Drop</div>
+<div class="flex gap-2">
+<span class="inline-flex items-center justify-center px-4 h-8 border border-outline-variant rounded-DEFAULT bg-surface font-stats-md text-stats-md text-primary">SPACE</span>
+</div>
+</li>
+<li class="flex justify-between items-center">
+<div class="font-body-md text-body-md text-on-surface-variant">Hold Piece</div>
+<div class="flex gap-2">
+<span class="inline-flex items-center justify-center w-8 h-8 border border-outline-variant rounded-DEFAULT bg-surface font-stats-md text-stats-md text-primary">C</span>
+</div>
+</li>
+<li class="flex justify-between items-center">
+<div class="font-body-md text-body-md text-on-surface-variant">Pause Game</div>
+<div class="flex gap-2">
+<span class="inline-flex items-center justify-center w-8 h-8 border border-outline-variant rounded-DEFAULT bg-surface font-stats-md text-stats-md text-primary">P</span>
+</div>
+</li>
+</ul>
+</section>
+<!-- TOUCH Card -->
+<section class="bg-surface-container rounded-DEFAULT border border-outline-variant p-6 flex flex-col gap-6">
+<div class="flex items-center gap-3 border-b border-outline-variant pb-3">
+<span class="material-symbols-outlined text-primary" data-icon="touch_app">touch_app</span>
+<h2 class="font-label-caps text-label-caps text-on-surface">TOUCH</h2>
+</div>
+<div class="flex-grow flex items-center justify-center relative p-4 bg-surface rounded-DEFAULT border border-outline-variant overflow-hidden min-h-[250px]">
+<!-- Abstract representation of touch controls on a screen -->
+<div class="absolute inset-0 opacity-10 bg-[linear-gradient(theme('colors.outline-variant')_1px,transparent_1px),linear-gradient(90deg,theme('colors.outline-variant')_1px,transparent_1px)] bg-[size:20px_20px]"></div>
+<div class="relative w-full max-w-[280px] aspect-[1/2] border-2 border-outline-variant rounded-xl flex flex-col justify-end p-4">
+<!-- Left side controls -->
+<div class="absolute bottom-4 left-2 flex gap-1">
+<div class="w-10 h-10 border border-primary/50 bg-primary/10 rounded-full flex items-center justify-center text-primary">←</div>
+<div class="w-10 h-10 border border-primary/50 bg-primary/10 rounded-full flex items-center justify-center text-primary">↓</div>
+<div class="w-10 h-10 border border-primary/50 bg-primary/10 rounded-full flex items-center justify-center text-primary">→</div>
+</div>
+<!-- Right side controls -->
+<div class="absolute bottom-4 right-2 flex gap-1">
+<div class="w-10 h-10 border border-primary/50 bg-primary/10 rounded-full flex items-center justify-center text-primary">Z</div>
+<div class="w-10 h-10 border border-primary/50 bg-primary/10 rounded-full flex items-center justify-center text-primary">↑</div>
+</div>
+<!-- Top controls -->
+<div class="absolute top-4 left-2 w-10 h-10 border border-tertiary/50 bg-tertiary/10 rounded-DEFAULT flex items-center justify-center text-tertiary font-label-caps text-[10px]">HOLD</div>
+</div>
+</div>
+</section>
+<!-- RULES Card (Spans full width on desktop) -->
+<section class="bg-surface-container rounded-DEFAULT border border-outline-variant p-6 flex flex-col gap-4 md:col-span-2">
+<div class="flex items-center gap-3 border-b border-outline-variant pb-3">
+<span class="material-symbols-outlined text-primary" data-icon="gavel">gavel</span>
+<h2 class="font-label-caps text-label-caps text-on-surface">RULES OF ENGAGEMENT</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+<div class="flex items-start gap-3 p-4 bg-surface rounded-DEFAULT border border-outline-variant">
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="layers">layers</span>
+<div>
+<div class="font-stats-md text-stats-md text-on-surface mb-1">Clear 10 lines to level up</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">Fill a complete row with blocks to clear it. Clearing multiple lines at once yields higher scores.</div>
+</div>
+</div>
+<div class="flex items-start gap-3 p-4 bg-surface rounded-DEFAULT border border-outline-variant">
+<span class="material-symbols-outlined text-error" data-icon="speed">speed</span>
+<div>
+<div class="font-stats-md text-stats-md text-on-surface mb-1">Speed increases with level</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">As you progress, the natural fall speed of the blocks will increase. Adapt quickly to survive.</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar suppressed due to sub-page context (Controls Help) -->
+</body></html>

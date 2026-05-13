@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tetris - Game Paused</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-surface": "#e0e3e5",
+                        "inverse-surface": "#e0e3e5",
+                        "on-tertiary": "#472a00",
+                        "on-tertiary-container": "#5c3800",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#101415",
+                        "secondary-container": "#3c4a5e",
+                        "tertiary-container": "#ef9900",
+                        "surface-tint": "#4ae176",
+                        "on-primary-container": "#004b1e",
+                        "on-surface-variant": "#bccbb9",
+                        "surface-variant": "#323537",
+                        "surface": "#101415",
+                        "on-secondary": "#233144",
+                        "secondary": "#b9c7e0",
+                        "on-primary-fixed-variant": "#005321",
+                        "surface-bright": "#363a3b",
+                        "tertiary-fixed": "#ffddb8",
+                        "inverse-primary": "#006e2f",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "primary-container": "#22c55e",
+                        "surface-container-highest": "#323537",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "on-tertiary-fixed": "#2a1700",
+                        "outline-variant": "#3d4a3d",
+                        "error": "#ffb4ab",
+                        "tertiary": "#ffba61",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "primary": "#4be277",
+                        "outline": "#869585",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-background": "#e0e3e5",
+                        "inverse-on-surface": "#2d3133",
+                        "secondary-fixed": "#d5e3fd",
+                        "surface-container-low": "#191c1e",
+                        "background": "#101415",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#abb9d2",
+                        "surface-container-high": "#272a2c",
+                        "surface-container": "#1d2022",
+                        "surface-container-lowest": "#0b0f10",
+                        "on-primary-fixed": "#002109",
+                        "on-primary": "#003915",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "primary-fixed": "#6bff8f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "touch-target": "44px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Hanken Grotesk"],
+                        "stats-md": ["JetBrains Mono"],
+                        "display-score": ["JetBrains Mono"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "stats-md": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "display-score": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .tetris-grid {
+            background-size: 20px 20px;
+            background-image: 
+                linear-gradient(to right, #334155 1px, transparent 1px),
+                linear-gradient(to bottom, #334155 1px, transparent 1px);
+        }
+        
+        .block-t {
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2), inset 0 2px 0 0 rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background h-screen w-full overflow-hidden flex flex-col font-body-md select-none">
+<!-- Top Navigation (Shell structure for context, though Play isn't a top level typically, following JSON structure request) -->
+<header class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-unit h-touch-target bg-surface border-b border-outline-variant fixed top-0 z-10">
+<div class="font-display-score text-display-score text-primary tracking-tighter">BLOCK_ARCHIVE</div>
+<div class="flex gap-4">
+<button class="text-on-surface-variant hover:text-primary-fixed-dim transition-colors active:scale-95 duration-150 p-2">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary-fixed-dim transition-colors active:scale-95 duration-150 p-2">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Main Game Container (Background) -->
+<main class="flex-1 w-full flex items-center justify-center pt-[52px] pb-[64px] md:pb-0 px-gutter md:px-margin-desktop relative">
+<!-- Desktop 3-Column Layout Wrapper -->
+<div class="hidden md:flex flex-row w-full max-w-5xl justify-between items-stretch gap-8 opacity-40 blur-[2px] transition-all duration-300 pointer-events-none">
+<!-- Left Column: Hold & Stats -->
+<div class="flex flex-col gap-6 w-48 shrink-0 items-end">
+<!-- Hold Queue -->
+<div class="flex flex-col items-end gap-2 w-full">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Hold</span>
+<div class="w-24 h-24 bg-surface border border-outline-variant rounded flex items-center justify-center p-2 relative overflow-hidden">
+<!-- Simulated 'I' Piece -->
+<div class="w-full h-4 bg-[#0ea5e9] block-t relative top-[-10px]"></div>
+</div>
+</div>
+<!-- Stats -->
+<div class="flex flex-col items-end gap-4 w-full mt-8">
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Score</span>
+<span class="font-display-score text-display-score text-on-surface">14,250</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Level</span>
+<span class="font-stats-md text-stats-md text-primary">08</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Lines</span>
+<span class="font-stats-md text-stats-md text-on-surface">42</span>
+</div>
+</div>
+</div>
+<!-- Center Column: Playfield -->
+<div class="flex-shrink-0 flex items-center justify-center">
+<!-- 1:2 Aspect Ratio Container (10 columns, 20 rows typical) -->
+<div class="w-[300px] h-[600px] bg-surface-container-lowest border border-outline-variant rounded relative tetris-grid overflow-hidden flex flex-col justify-end">
+<!-- Simulating some blocks at the bottom -->
+<div class="w-full flex">
+<div class="w-[30px] h-[30px] bg-[#ef4444] block-t"></div>
+<div class="w-[30px] h-[30px] bg-[#ef4444] block-t"></div>
+<div class="w-[30px] h-[30px] bg-transparent"></div>
+<div class="w-[30px] h-[30px] bg-[#22c55e] block-t"></div>
+<div class="w-[30px] h-[30px] bg-[#22c55e] block-t"></div>
+<div class="w-[30px] h-[30px] bg-transparent"></div>
+<div class="w-[30px] h-[30px] bg-[#3b82f6] block-t"></div>
+<div class="w-[30px] h-[30px] bg-[#3b82f6] block-t"></div>
+<div class="w-[30px] h-[30px] bg-[#3b82f6] block-t"></div>
+<div class="w-[30px] h-[30px] bg-transparent"></div>
+</div>
+<div class="w-full flex">
+<div class="w-[30px] h-[30px] bg-transparent"></div>
+<div class="w-[30px] h-[30px] bg-[#ef4444] block-t"></div>
+<div class="w-[30px] h-[30px] bg-[#ef4444] block-t"></div>
+<div class="w-[30px] h-[30px] bg-[#22c55e] block-t"></div>
+<div class="w-[30px] h-[30px] bg-[#22c55e] block-t"></div>
+<div class="w-[30px] h-[30px] bg-transparent"></div>
+<div class="w-[30px] h-[30px] bg-transparent"></div>
+<div class="w-[30px] h-[30px] bg-transparent"></div>
+<div class="w-[30px] h-[30px] bg-[#3b82f6] block-t"></div>
+<div class="w-[30px] h-[30px] bg-transparent"></div>
+</div>
+<!-- Active Piece Falling -->
+<div class="absolute top-[240px] left-[120px] flex flex-col">
+<div class="flex">
+<div class="w-[30px] h-[30px] bg-transparent"></div>
+<div class="w-[30px] h-[30px] bg-[#a855f7] block-t"></div>
+<div class="w-[30px] h-[30px] bg-transparent"></div>
+</div>
+<div class="flex">
+<div class="w-[30px] h-[30px] bg-[#a855f7] block-t"></div>
+<div class="w-[30px] h-[30px] bg-[#a855f7] block-t"></div>
+<div class="w-[30px] h-[30px] bg-[#a855f7] block-t"></div>
+</div>
+</div>
+<!-- Ghost Piece -->
+<div class="absolute bottom-[60px] left-[120px] flex flex-col opacity-50">
+<div class="flex">
+<div class="w-[30px] h-[30px] bg-transparent"></div>
+<div class="w-[30px] h-[30px] border border-[#a855f7]"></div>
+<div class="w-[30px] h-[30px] bg-transparent"></div>
+</div>
+<div class="flex">
+<div class="w-[30px] h-[30px] border border-[#a855f7]"></div>
+<div class="w-[30px] h-[30px] border border-[#a855f7]"></div>
+<div class="w-[30px] h-[30px] border border-[#a855f7]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Queue & Social -->
+<div class="flex flex-col gap-6 w-48 shrink-0 items-start">
+<!-- Next Queue -->
+<div class="flex flex-col items-start gap-2 w-full">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Next</span>
+<!-- Slot 1 (Primary Next) -->
+<div class="w-24 h-24 bg-surface border border-outline-variant rounded flex items-center justify-center p-2 mb-2 relative overflow-hidden">
+<div class="w-[40px] h-[40px] bg-[#eab308] block-t"></div>
+</div>
+<!-- Slot 2 (Smaller) -->
+<div class="w-16 h-16 bg-surface-container border border-outline-variant rounded flex items-center justify-center p-1 relative overflow-hidden">
+<div class="w-full flex">
+<div class="w-[14px] h-[14px] bg-transparent"></div>
+<div class="w-[14px] h-[14px] bg-[#22c55e] block-t"></div>
+<div class="w-[14px] h-[14px] bg-[#22c55e] block-t"></div>
+</div>
+</div>
+<!-- Slot 3 (Smaller) -->
+<div class="w-16 h-16 bg-surface-container border border-outline-variant rounded flex items-center justify-center p-1 relative overflow-hidden">
+<div class="flex flex-col">
+<div class="flex">
+<div class="w-[14px] h-[14px] bg-[#f97316] block-t"></div>
+<div class="w-[14px] h-[14px] bg-transparent"></div>
+<div class="w-[14px] h-[14px] bg-transparent"></div>
+</div>
+<div class="flex">
+<div class="w-[14px] h-[14px] bg-[#f97316] block-t"></div>
+<div class="w-[14px] h-[14px] bg-[#f97316] block-t"></div>
+<div class="w-[14px] h-[14px] bg-[#f97316] block-t"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Layout Wrapper (Simplified, blurred) -->
+<div class="md:hidden flex flex-col w-full h-full items-center justify-center opacity-30 blur-[2px] transition-all duration-300 pointer-events-none absolute inset-0 pt-16 pb-20">
+<!-- Mobile Stats (Top) -->
+<div class="flex w-full justify-between px-4 mb-4">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Score</span>
+<span class="font-stats-md text-stats-md text-on-surface">14,250</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Level</span>
+<span class="font-stats-md text-stats-md text-primary">08</span>
+</div>
+</div>
+<!-- Mobile Playfield -->
+<div class="w-[260px] h-[520px] bg-surface-container-lowest border border-outline-variant rounded relative tetris-grid overflow-hidden">
+<!-- Just showing grid on mobile background for simplicity -->
+</div>
+</div>
+<!-- FULL SCREEN PAUSE MODAL (The Active Layer) -->
+<div class="absolute inset-0 z-40 bg-background/80 backdrop-blur-sm flex flex-col items-center justify-center p-4">
+<div class="w-full max-w-sm flex flex-col items-center">
+<!-- Headline -->
+<div class="mb-12 flex flex-col items-center text-center">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-widest mb-2 uppercase">Game Paused</h1>
+<div class="h-px w-24 bg-primary/30"></div>
+</div>
+<!-- Menu Options -->
+<nav class="flex flex-col gap-4 w-full">
+<!-- RESUME Button (Primary Focus State) -->
+<button class="group relative w-full flex items-center justify-center h-12 bg-primary text-on-primary font-stats-md text-stats-md border border-primary transition-all hover:bg-primary-fixed-dim hover:text-on-primary-fixed active:scale-[0.98] rounded-DEFAULT shadow-[0_0_15px_rgba(34,197,94,0.3)] ring-2 ring-primary ring-offset-2 ring-offset-background">
+<span class="tracking-wider">RESUME</span>
+<span class="material-symbols-outlined absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity">play_arrow</span>
+</button>
+<!-- RESTART Button -->
+<button class="group relative w-full flex items-center justify-center h-12 bg-transparent text-primary font-stats-md text-stats-md border border-outline-variant hover:border-primary hover:bg-primary/10 transition-all active:scale-[0.98] rounded-DEFAULT">
+<span class="tracking-wider">RESTART</span>
+<span class="material-symbols-outlined absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity text-primary">refresh</span>
+</button>
+<!-- SETTINGS Button (Added for complete menu options) -->
+<button class="group relative w-full flex items-center justify-center h-12 bg-transparent text-on-surface font-stats-md text-stats-md border border-outline-variant hover:border-on-surface hover:bg-surface-variant transition-all active:scale-[0.98] rounded-DEFAULT">
+<span class="tracking-wider">OPTIONS</span>
+<span class="material-symbols-outlined absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity text-on-surface">tune</span>
+</button>
+<!-- QUIT Button -->
+<button class="group relative w-full flex items-center justify-center h-12 mt-4 bg-transparent text-error font-stats-md text-stats-md border border-error/50 hover:border-error hover:bg-error/10 transition-all active:scale-[0.98] rounded-DEFAULT">
+<span class="tracking-wider">QUIT TO MENU</span>
+<span class="material-symbols-outlined absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity text-error">logout</span>
+</button>
+</nav>
+<!-- Current Run Quick Stats (Reinforces the technical aesthetic) -->
+<div class="mt-16 w-full flex justify-between border-t border-outline-variant/50 pt-6 px-4">
+<div class="flex flex-col items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-1 text-[10px]">Time Elapsed</span>
+<span class="font-stats-md text-stats-md text-on-surface text-sm">12:45</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-1 text-[10px]">T-Spins</span>
+<span class="font-stats-md text-stats-md text-on-surface text-sm">4</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-1 text-[10px]">APM</span>
+<span class="font-stats-md text-stats-md text-on-surface text-sm">38</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only, following JSON rules for 'Play' screen context if forced, though usually hidden during play. Showing as per strict instruction to render if destination rule allows, but conceptually play is a modal state. Assuming we render it to satisfy the JSON requirement but keep it inactive/dimmed due to pause) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-10 flex justify-around items-center h-16 px-gutter pb-safe bg-surface-container border-t border-outline-variant opacity-30 blur-[1px] pointer-events-none">
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">videogame_asset</span>
+<span class="font-label-caps text-label-caps mt-1">Play</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant transition-colors active:scale-90 duration-200 rounded-xl">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-label-caps mt-1">Rank</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant transition-colors active:scale-90 duration-200 rounded-xl">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-caps text-label-caps mt-1">Archive</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant transition-colors active:scale-90 duration-200 rounded-xl">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</button>
+</nav>
+</body></html>

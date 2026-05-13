@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BLOCK_ARCHIVE - Play</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "on-surface": "#e0e3e5",
+                      "inverse-surface": "#e0e3e5",
+                      "on-tertiary": "#472a00",
+                      "on-tertiary-container": "#5c3800",
+                      "on-error-container": "#ffdad6",
+                      "surface-dim": "#101415",
+                      "secondary-container": "#3c4a5e",
+                      "tertiary-container": "#ef9900",
+                      "surface-tint": "#4ae176",
+                      "on-primary-container": "#004b1e",
+                      "on-surface-variant": "#bccbb9",
+                      "surface-variant": "#323537",
+                      "surface": "#101415",
+                      "on-secondary": "#233144",
+                      "secondary": "#b9c7e0",
+                      "on-primary-fixed-variant": "#005321",
+                      "surface-bright": "#363a3b",
+                      "tertiary-fixed": "#ffddb8",
+                      "inverse-primary": "#006e2f",
+                      "secondary-fixed-dim": "#b9c7e0",
+                      "primary-container": "#22c55e",
+                      "surface-container-highest": "#323537",
+                      "on-secondary-fixed": "#0d1c2f",
+                      "on-tertiary-fixed": "#2a1700",
+                      "outline-variant": "#3d4a3d",
+                      "error": "#ffb4ab",
+                      "tertiary": "#ffba61",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "primary": "#4be277",
+                      "outline": "#869585",
+                      "primary-fixed-dim": "#4ae176",
+                      "on-background": "#e0e3e5",
+                      "inverse-on-surface": "#2d3133",
+                      "secondary-fixed": "#d5e3fd",
+                      "surface-container-low": "#191c1e",
+                      "background": "#101415",
+                      "on-error": "#690005",
+                      "on-secondary-container": "#abb9d2",
+                      "surface-container-high": "#272a2c",
+                      "surface-container": "#1d2022",
+                      "surface-container-lowest": "#0b0f10",
+                      "on-primary-fixed": "#002109",
+                      "on-primary": "#003915",
+                      "error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#3a485c",
+                      "primary-fixed": "#6bff8f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "gutter": "16px",
+                      "margin-mobile": "16px",
+                      "touch-target": "44px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "stats-md": [
+                              "JetBrains Mono"
+                      ],
+                      "display-score": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "stats-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-score": [
+                              "36px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Arcade Grid Lines */
+        .playfield-grid {
+            background-image: 
+                linear-gradient(to right, #334155 1px, transparent 1px),
+                linear-gradient(to bottom, #334155 1px, transparent 1px);
+            background-size: 10% 5%; /* 10 cols, 20 rows */
+        }
+        
+        /* Tetromino Colors - Using generic brights for arcade feel, mapped to borders for 'physical' feel */
+        .t-cyan { background-color: #06b6d4; border: 1px solid #cffafe; border-top-color: #ffffff; }
+        .t-blue { background-color: #3b82f6; border: 1px solid #dbeafe; border-top-color: #ffffff; }
+        .t-orange { background-color: #f97316; border: 1px solid #ffedd5; border-top-color: #ffffff; }
+        .t-yellow { background-color: #eab308; border: 1px solid #fef08a; border-top-color: #ffffff; }
+        .t-green { background-color: #22c55e; border: 1px solid #dcfce7; border-top-color: #ffffff; }
+        .t-purple { background-color: #a855f7; border: 1px solid #f3e8ff; border-top-color: #ffffff; }
+        .t-red { background-color: #ef4444; border: 1px solid #fee2e2; border-top-color: #ffffff; }
+
+        /* Ghost Pieces */
+        .t-ghost { background-color: transparent; border: 1px solid #4be277; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary docked full-width top-0 border-b border-outline-variant flat no shadows flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-unit h-touch-target z-10 shrink-0">
+<div class="font-display-score text-display-score text-primary tracking-tighter">
+            BLOCK_ARCHIVE
+        </div>
+<div class="flex items-center gap-gutter">
+<button aria-label="settings" class="text-on-surface-variant hover:text-primary-fixed-dim transition-colors active:scale-95 transition-transform duration-150 p-2">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button aria-label="help_outline" class="text-on-surface-variant hover:text-primary-fixed-dim transition-colors active:scale-95 transition-transform duration-150 p-2">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Main Game Area -->
+<main class="flex-1 flex flex-col md:flex-row items-center justify-center p-gutter gap-gutter relative z-0 overflow-hidden">
+<!-- Left Column: HOLD & Stats (Desktop) -->
+<aside class="hidden md:flex flex-col gap-gutter w-48 shrink-0">
+<!-- HOLD Box -->
+<div class="bg-surface-container border border-outline-variant rounded p-unit flex flex-col items-center">
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase w-full text-center border-b border-outline-variant pb-unit mb-unit">HOLD</div>
+<div class="w-24 h-24 flex items-center justify-center">
+<!-- T-Piece in Hold -->
+<div class="grid grid-cols-3 grid-rows-2 gap-[1px]">
+<div class="w-6 h-6"></div>
+<div class="w-6 h-6 t-purple"></div>
+<div class="w-6 h-6"></div>
+<div class="w-6 h-6 t-purple"></div>
+<div class="w-6 h-6 t-purple"></div>
+<div class="w-6 h-6 t-purple"></div>
+</div>
+</div>
+</div>
+<!-- Stats Column -->
+<div class="bg-surface-container border border-outline-variant rounded p-unit flex flex-col gap-unit">
+<div class="flex flex-col items-end border-b border-outline-variant pb-unit">
+<span class="font-label-caps text-label-caps text-on-surface-variant">SCORE</span>
+<span class="font-stats-md text-stats-md text-primary">024,590</span>
+</div>
+<div class="flex flex-col items-end border-b border-outline-variant pb-unit">
+<span class="font-label-caps text-label-caps text-on-surface-variant">LEVEL</span>
+<span class="font-stats-md text-stats-md text-primary">12</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant">LINES</span>
+<span class="font-stats-md text-stats-md text-primary">114</span>
+</div>
+</div>
+</aside>
+<!-- Center Column: Mobile HUD & Playfield -->
+<section class="flex flex-col items-center gap-gutter w-full max-w-[400px] h-full justify-center">
+<!-- Mobile HUD (Top of playfield) -->
+<div class="md:hidden flex justify-between w-full px-unit bg-surface-container border border-outline-variant rounded p-unit">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">SCORE</span>
+<span class="font-stats-md text-stats-md text-primary">024,590</span>
+</div>
+<div class="flex gap-gutter">
+<!-- Mobile Hold Indicator -->
+<div class="w-12 h-12 border border-outline-variant flex items-center justify-center">
+<div class="grid grid-cols-3 grid-rows-2 gap-[1px] scale-50">
+<div class="w-4 h-4"></div>
+<div class="w-4 h-4 t-purple"></div>
+<div class="w-4 h-4"></div>
+<div class="w-4 h-4 t-purple"></div>
+<div class="w-4 h-4 t-purple"></div>
+<div class="w-4 h-4 t-purple"></div>
+</div>
+</div>
+<!-- Mobile Next Indicator -->
+<div class="w-12 h-12 border border-outline-variant flex items-center justify-center">
+<div class="grid grid-cols-4 grid-rows-1 gap-[1px] scale-50">
+<div class="w-4 h-4 t-cyan"></div>
+<div class="w-4 h-4 t-cyan"></div>
+<div class="w-4 h-4 t-cyan"></div>
+<div class="w-4 h-4 t-cyan"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- The Playfield (10x20 grid ratio) -->
+<!-- Using absolute positioning for demo purposes to place pieces on the grid -->
+<div class="relative w-full aspect-[1/2] bg-surface border-2 border-outline-variant playfield-grid max-h-[716px] md:max-h-[819px]">
+<!-- Placed Blocks (Bottom) -->
+<!-- Row 19 (Bottom) -->
+<div class="absolute bottom-0 left-[0%] w-[10%] h-[5%] t-blue"></div>
+<div class="absolute bottom-0 left-[10%] w-[10%] h-[5%] t-blue"></div>
+<div class="absolute bottom-0 left-[20%] w-[10%] h-[5%] t-blue"></div>
+<!-- Gap at 30% -->
+<div class="absolute bottom-0 left-[40%] w-[10%] h-[5%] t-yellow"></div>
+<div class="absolute bottom-0 left-[50%] w-[10%] h-[5%] t-yellow"></div>
+<div class="absolute bottom-0 left-[60%] w-[10%] h-[5%] t-red"></div>
+<div class="absolute bottom-0 left-[70%] w-[10%] h-[5%] t-red"></div>
+<div class="absolute bottom-0 left-[80%] w-[10%] h-[5%] t-green"></div>
+<div class="absolute bottom-0 left-[90%] w-[10%] h-[5%] t-green"></div>
+<!-- Row 18 -->
+<div class="absolute bottom-[5%] left-[0%] w-[10%] h-[5%] t-blue"></div>
+<!-- Gap at 10% -->
+<div class="absolute bottom-[5%] left-[20%] w-[10%] h-[5%] t-orange"></div>
+<div class="absolute bottom-[5%] left-[30%] w-[10%] h-[5%] t-orange"></div>
+<div class="absolute bottom-[5%] left-[40%] w-[10%] h-[5%] t-yellow"></div>
+<div class="absolute bottom-[5%] left-[50%] w-[10%] h-[5%] t-yellow"></div>
+<!-- Gap at 60% -->
+<div class="absolute bottom-[5%] left-[70%] w-[10%] h-[5%] t-red"></div>
+<div class="absolute bottom-[5%] left-[80%] w-[10%] h-[5%] t-red"></div>
+<div class="absolute bottom-[5%] left-[90%] w-[10%] h-[5%] t-green"></div>
+<!-- Active Piece (Falling S-Piece) -->
+<div class="absolute top-[30%] left-[40%] w-[10%] h-[5%] t-green"></div>
+<div class="absolute top-[30%] left-[50%] w-[10%] h-[5%] t-green"></div>
+<div class="absolute top-[35%] left-[30%] w-[10%] h-[5%] t-green"></div>
+<div class="absolute top-[35%] left-[40%] w-[10%] h-[5%] t-green"></div>
+<!-- Ghost Piece (Bottom projection) -->
+<div class="absolute bottom-[10%] left-[40%] w-[10%] h-[5%] t-ghost"></div>
+<div class="absolute bottom-[10%] left-[50%] w-[10%] h-[5%] t-ghost"></div>
+<div class="absolute bottom-[5%] left-[30%] w-[10%] h-[5%] t-ghost"></div>
+<div class="absolute bottom-[5%] left-[40%] w-[10%] h-[5%] t-ghost z-10"></div> <!-- overlapping placed block but styled as ghost -->
+</div>
+</section>
+<!-- Right Column: NEXT Queue (Desktop) -->
+<aside class="hidden md:flex flex-col gap-gutter w-48 shrink-0">
+<div class="bg-surface-container border border-outline-variant rounded p-unit flex flex-col items-center">
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase w-full text-center border-b border-outline-variant pb-unit mb-unit">NEXT</div>
+<!-- Next 1 (I-Piece) -->
+<div class="w-24 h-16 flex items-center justify-center border-b border-surface-variant mb-2 pb-2">
+<div class="grid grid-cols-4 grid-rows-1 gap-[1px]">
+<div class="w-5 h-5 t-cyan"></div>
+<div class="w-5 h-5 t-cyan"></div>
+<div class="w-5 h-5 t-cyan"></div>
+<div class="w-5 h-5 t-cyan"></div>
+</div>
+</div>
+<!-- Next 2 (O-Piece) -->
+<div class="w-24 h-16 flex items-center justify-center border-b border-surface-variant mb-2 pb-2 scale-75">
+<div class="grid grid-cols-2 grid-rows-2 gap-[1px]">
+<div class="w-6 h-6 t-yellow"></div>
+<div class="w-6 h-6 t-yellow"></div>
+<div class="w-6 h-6 t-yellow"></div>
+<div class="w-6 h-6 t-yellow"></div>
+</div>
+</div>
+<!-- Next 3 (L-Piece) -->
+<div class="w-24 h-16 flex items-center justify-center scale-75 opacity-70">
+<div class="grid grid-cols-3 grid-rows-2 gap-[1px]">
+<div class="w-5 h-5"></div>
+<div class="w-5 h-5"></div>
+<div class="w-5 h-5 t-orange"></div>
+<div class="w-5 h-5 t-orange"></div>
+<div class="w-5 h-5 t-orange"></div>
+<div class="w-5 h-5 t-orange"></div>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<!-- BottomNavBar / Touch Controls (Mobile Only) -->
+<nav class="md:hidden bg-surface-container dark:bg-surface-container text-primary dark:text-primary border-t border-outline-variant flat no shadows fixed bottom-0 left-0 w-full z-50 flex flex-col h-auto pb-safe">
+<!-- Action Buttons Row -->
+<div class="flex justify-between items-center px-gutter py-2">
+<button class="w-16 h-16 rounded-full border-2 border-primary text-primary flex items-center justify-center active:bg-primary active:text-on-primary transition-colors">
+<span class="font-label-caps text-label-caps">HOLD</span>
+</button>
+<div class="flex gap-4">
+<button aria-label="Rotate Left" class="w-16 h-16 rounded-full border-2 border-primary text-primary flex items-center justify-center active:bg-primary active:text-on-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="rotate_left">rotate_left</span>
+</button>
+<button aria-label="Rotate Right" class="w-16 h-16 rounded-full border-2 border-primary text-primary flex items-center justify-center active:bg-primary active:text-on-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="rotate_right">rotate_right</span>
+</button>
+</div>
+</div>
+<!-- D-Pad Equivalent Row -->
+<div class="flex justify-center items-center gap-4 px-gutter py-2 mb-4">
+<button aria-label="Left" class="w-20 h-20 bg-surface-variant border border-outline rounded flex items-center justify-center active:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface" data-icon="arrow_left">arrow_left</span>
+</button>
+<div class="flex flex-col gap-2">
+<button aria-label="Hard Drop" class="w-20 h-12 bg-surface-variant border border-outline rounded flex items-center justify-center active:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-2xl text-on-surface" data-icon="keyboard_double_arrow_down">keyboard_double_arrow_down</span>
+</button>
+<button aria-label="Soft Drop" class="w-20 h-16 bg-surface-variant border border-outline rounded flex items-center justify-center active:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-3xl text-on-surface" data-icon="arrow_drop_down">arrow_drop_down</span>
+</button>
+</div>
+<button aria-label="Right" class="w-20 h-20 bg-surface-variant border border-outline rounded flex items-center justify-center active:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface" data-icon="arrow_right">arrow_right</span>
+</button>
+</div>
+</nav>
+<!-- Desktop Bottom NavBar (Semantic Shell - Replaced by Play layout, standard nav suppressed as this is a focused task/game screen) -->
+<!-- Suppressed per rules: Task-Focused: Any sub-page... implies a temporary departure from the main navigation flow. Hide the shell to prioritize the Canvas. -->
+</body></html>
