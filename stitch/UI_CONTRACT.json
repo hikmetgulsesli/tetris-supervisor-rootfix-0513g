@@ -1,0 +1,539 @@
+[
+  {
+    "screenId": "a9df654dc2634b96b3c4dbf44447be75",
+    "screenTitle": "Pause Overlay",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 114
+      },
+      {
+        "type": "button",
+        "label": "help_outline",
+        "line": 117
+      },
+      {
+        "type": "button",
+        "label": "RESUME",
+        "line": 273
+      },
+      {
+        "type": "button",
+        "label": "RESTART",
+        "line": 278
+      },
+      {
+        "type": "button",
+        "label": "OPTIONS",
+        "line": 283
+      },
+      {
+        "type": "button",
+        "label": "QUIT TO MENU",
+        "line": 288
+      },
+      {
+        "type": "button",
+        "label": "Play",
+        "line": 313
+      },
+      {
+        "type": "button",
+        "label": "Rank",
+        "line": 317
+      },
+      {
+        "type": "button",
+        "label": "Archive",
+        "line": 321
+      },
+      {
+        "type": "button",
+        "label": "Profile",
+        "line": 325
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 114
+      },
+      {
+        "type": "button",
+        "label": "help_outline",
+        "line": 117
+      },
+      {
+        "type": "button",
+        "label": "RESUME",
+        "line": 273
+      },
+      {
+        "type": "button",
+        "label": "RESTART",
+        "line": 278
+      },
+      {
+        "type": "button",
+        "label": "OPTIONS",
+        "line": 283
+      },
+      {
+        "type": "button",
+        "label": "QUIT TO MENU",
+        "line": 288
+      },
+      {
+        "type": "button",
+        "label": "Play",
+        "line": 313
+      },
+      {
+        "type": "button",
+        "label": "Rank",
+        "line": 317
+      },
+      {
+        "type": "button",
+        "label": "Archive",
+        "line": 321
+      },
+      {
+        "type": "button",
+        "label": "Profile",
+        "line": 325
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 10,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "3d67aa85f81c46c18a570607381096da",
+    "screenTitle": "Game Board (Play)",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 174
+      },
+      {
+        "type": "button",
+        "label": "help_outline",
+        "line": 177
+      },
+      {
+        "type": "button",
+        "label": "HOLD",
+        "line": 326
+      },
+      {
+        "type": "button",
+        "label": "Rotate Left",
+        "line": 330
+      },
+      {
+        "type": "button",
+        "label": "Rotate Right",
+        "line": 333
+      },
+      {
+        "type": "button",
+        "label": "Left",
+        "line": 340
+      },
+      {
+        "type": "button",
+        "label": "Hard Drop",
+        "line": 344
+      },
+      {
+        "type": "button",
+        "label": "Soft Drop",
+        "line": 347
+      },
+      {
+        "type": "button",
+        "label": "Right",
+        "line": 351
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 174
+      },
+      {
+        "type": "button",
+        "label": "help_outline",
+        "line": 177
+      },
+      {
+        "type": "button",
+        "label": "HOLD",
+        "line": 326
+      },
+      {
+        "type": "button",
+        "label": "Rotate Left",
+        "line": 330
+      },
+      {
+        "type": "button",
+        "label": "Rotate Right",
+        "line": 333
+      },
+      {
+        "type": "button",
+        "label": "Left",
+        "line": 340
+      },
+      {
+        "type": "button",
+        "label": "Hard Drop",
+        "line": 344
+      },
+      {
+        "type": "button",
+        "label": "Soft Drop",
+        "line": 347
+      },
+      {
+        "type": "button",
+        "label": "Right",
+        "line": 351
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 9,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "7d2baf4fd47d4d338382523304dc3237",
+    "screenTitle": "Controls & Help",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "Back",
+        "line": 149
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "Back",
+        "line": 149
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 1,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "73fd9625d1b943eab465a9a1a9001cf4",
+    "screenTitle": "Game Over (Results)",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "PLAY AGAIN",
+        "line": 187
+      },
+      {
+        "type": "button",
+        "label": "MAIN",
+        "line": 193
+      },
+      {
+        "type": "button",
+        "label": "SCORE",
+        "line": 198
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "PLAY AGAIN",
+        "line": 187
+      },
+      {
+        "type": "button",
+        "label": "MAIN",
+        "line": 193
+      },
+      {
+        "type": "button",
+        "label": "SCORE",
+        "line": 198
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 3,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "5a5c7a92167049f09207bbddc19a94ba",
+    "screenTitle": "Main Menu",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "Settings",
+        "line": 115
+      },
+      {
+        "type": "button",
+        "label": "Help",
+        "line": 118
+      },
+      {
+        "type": "button",
+        "label": "Start New Game",
+        "line": 147
+      },
+      {
+        "type": "button",
+        "label": "Resume Game LVL 08",
+        "line": 152
+      },
+      {
+        "type": "button",
+        "label": "Controls Help",
+        "line": 159
+      },
+      {
+        "type": "button",
+        "label": "Options",
+        "line": 163
+      },
+      {
+        "type": "button",
+        "label": "Exit System",
+        "line": 168
+      },
+      {
+        "type": "button",
+        "label": "Play",
+        "line": 177
+      },
+      {
+        "type": "button",
+        "label": "Rank",
+        "line": 181
+      },
+      {
+        "type": "button",
+        "label": "Archive",
+        "line": 185
+      },
+      {
+        "type": "button",
+        "label": "Profile",
+        "line": 189
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "Settings",
+        "line": 115
+      },
+      {
+        "type": "button",
+        "label": "Help",
+        "line": 118
+      },
+      {
+        "type": "button",
+        "label": "Start New Game",
+        "line": 147
+      },
+      {
+        "type": "button",
+        "label": "Resume Game LVL 08",
+        "line": 152
+      },
+      {
+        "type": "button",
+        "label": "Controls Help",
+        "line": 159
+      },
+      {
+        "type": "button",
+        "label": "Options",
+        "line": 163
+      },
+      {
+        "type": "button",
+        "label": "Exit System",
+        "line": 168
+      },
+      {
+        "type": "button",
+        "label": "Play",
+        "line": 177
+      },
+      {
+        "type": "button",
+        "label": "Rank",
+        "line": 181
+      },
+      {
+        "type": "button",
+        "label": "Archive",
+        "line": 185
+      },
+      {
+        "type": "button",
+        "label": "Profile",
+        "line": 189
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 11,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "35b12748a6364a798d95a3fff3051f75",
+    "screenTitle": "Game Options (Settings)",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "BACK",
+        "line": 137
+      },
+      {
+        "type": "button",
+        "label": "1",
+        "line": 205
+      },
+      {
+        "type": "button",
+        "label": "5",
+        "line": 206
+      },
+      {
+        "type": "button",
+        "label": "10",
+        "line": 207
+      },
+      {
+        "type": "button",
+        "label": "15",
+        "line": 208
+      },
+      {
+        "type": "button",
+        "label": "STANDARD",
+        "line": 218
+      },
+      {
+        "type": "button",
+        "label": "ALTERNATIVE",
+        "line": 222
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 162
+      },
+      {
+        "type": "input",
+        "label": "range",
+        "inputType": "range",
+        "line": 178
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 192
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "BACK",
+        "line": 137
+      },
+      {
+        "type": "button",
+        "label": "1",
+        "line": 205
+      },
+      {
+        "type": "button",
+        "label": "5",
+        "line": 206
+      },
+      {
+        "type": "button",
+        "label": "10",
+        "line": 207
+      },
+      {
+        "type": "button",
+        "label": "15",
+        "line": 208
+      },
+      {
+        "type": "button",
+        "label": "STANDARD",
+        "line": 218
+      },
+      {
+        "type": "button",
+        "label": "ALTERNATIVE",
+        "line": 222
+      }
+    ],
+    "inputs": [
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 162
+      },
+      {
+        "type": "input",
+        "label": "range",
+        "inputType": "range",
+        "line": 178
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 192
+      }
+    ],
+    "hardcodedData": [],
+    "totalInteractive": 10,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  }
+]
