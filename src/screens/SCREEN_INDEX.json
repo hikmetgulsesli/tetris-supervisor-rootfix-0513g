@@ -1,0 +1,314 @@
+[
+  {
+    "screenId": "a9df654dc2634b96b3c4dbf44447be75",
+    "title": "Pause Overlay",
+    "componentName": "PauseOverlay",
+    "file": "src/screens/PauseOverlay.tsx",
+    "buttons": 10,
+    "inputs": 0,
+    "links": 0,
+    "actions": [
+      {
+        "id": "button-1-1",
+        "kind": "button",
+        "label": "Button 1",
+        "index": 0
+      },
+      {
+        "id": "button-2-2",
+        "kind": "button",
+        "label": "Button 2",
+        "index": 1
+      },
+      {
+        "id": "resume-3",
+        "kind": "button",
+        "label": "RESUME",
+        "index": 2
+      },
+      {
+        "id": "restart-4",
+        "kind": "button",
+        "label": "RESTART",
+        "index": 3
+      },
+      {
+        "id": "options-5",
+        "kind": "button",
+        "label": "OPTIONS",
+        "index": 4
+      },
+      {
+        "id": "quit-to-menu-6",
+        "kind": "button",
+        "label": "QUIT TO MENU",
+        "index": 5
+      },
+      {
+        "id": "play-7",
+        "kind": "button",
+        "label": "Play",
+        "index": 6
+      },
+      {
+        "id": "rank-8",
+        "kind": "button",
+        "label": "Rank",
+        "index": 7
+      },
+      {
+        "id": "archive-9",
+        "kind": "button",
+        "label": "Archive",
+        "index": 8
+      },
+      {
+        "id": "profile-10",
+        "kind": "button",
+        "label": "Profile",
+        "index": 9
+      }
+    ]
+  },
+  {
+    "screenId": "3d67aa85f81c46c18a570607381096da",
+    "title": "Game Board (Play)",
+    "componentName": "GameBoardPlay",
+    "file": "src/screens/GameBoardPlay.tsx",
+    "buttons": 9,
+    "inputs": 0,
+    "links": 0,
+    "actions": [
+      {
+        "id": "button-1-1",
+        "kind": "button",
+        "label": "Button 1",
+        "index": 0
+      },
+      {
+        "id": "button-2-2",
+        "kind": "button",
+        "label": "Button 2",
+        "index": 1
+      },
+      {
+        "id": "hold-3",
+        "kind": "button",
+        "label": "HOLD",
+        "index": 2
+      },
+      {
+        "id": "button-4-4",
+        "kind": "button",
+        "label": "Button 4",
+        "index": 3
+      },
+      {
+        "id": "button-5-5",
+        "kind": "button",
+        "label": "Button 5",
+        "index": 4
+      },
+      {
+        "id": "button-6-6",
+        "kind": "button",
+        "label": "Button 6",
+        "index": 5
+      },
+      {
+        "id": "button-7-7",
+        "kind": "button",
+        "label": "Button 7",
+        "index": 6
+      },
+      {
+        "id": "button-8-8",
+        "kind": "button",
+        "label": "Button 8",
+        "index": 7
+      },
+      {
+        "id": "button-9-9",
+        "kind": "button",
+        "label": "Button 9",
+        "index": 8
+      }
+    ]
+  },
+  {
+    "screenId": "7d2baf4fd47d4d338382523304dc3237",
+    "title": "Controls & Help",
+    "componentName": "ControlsHelp",
+    "file": "src/screens/ControlsHelp.tsx",
+    "buttons": 1,
+    "inputs": 0,
+    "links": 0,
+    "actions": [
+      {
+        "id": "button-1-1",
+        "kind": "button",
+        "label": "Button 1",
+        "index": 0
+      }
+    ]
+  },
+  {
+    "screenId": "73fd9625d1b943eab465a9a1a9001cf4",
+    "title": "Game Over (Results)",
+    "componentName": "GameOverResults",
+    "file": "src/screens/GameOverResults.tsx",
+    "buttons": 3,
+    "inputs": 0,
+    "links": 0,
+    "actions": [
+      {
+        "id": "play-again-1",
+        "kind": "button",
+        "label": "PLAY AGAIN",
+        "index": 0
+      },
+      {
+        "id": "main-menu-2",
+        "kind": "button",
+        "label": "MAIN MENU",
+        "index": 1
+      },
+      {
+        "id": "share-score-3",
+        "kind": "button",
+        "label": "SHARE SCORE",
+        "index": 2
+      }
+    ]
+  },
+  {
+    "screenId": "5a5c7a92167049f09207bbddc19a94ba",
+    "title": "Main Menu",
+    "componentName": "MainMenu",
+    "file": "src/screens/MainMenu.tsx",
+    "buttons": 11,
+    "inputs": 0,
+    "links": 0,
+    "actions": [
+      {
+        "id": "button-1-1",
+        "kind": "button",
+        "label": "Button 1",
+        "index": 0
+      },
+      {
+        "id": "button-2-2",
+        "kind": "button",
+        "label": "Button 2",
+        "index": 1
+      },
+      {
+        "id": "start-new-game-3",
+        "kind": "button",
+        "label": "Start New Game",
+        "index": 2
+      },
+      {
+        "id": "resume-game-lvl-08-4",
+        "kind": "button",
+        "label": "Resume Game LVL 08",
+        "index": 3
+      },
+      {
+        "id": "controls-help-5",
+        "kind": "button",
+        "label": "Controls Help",
+        "index": 4
+      },
+      {
+        "id": "options-6",
+        "kind": "button",
+        "label": "Options",
+        "index": 5
+      },
+      {
+        "id": "exit-system-7",
+        "kind": "button",
+        "label": "Exit System",
+        "index": 6
+      },
+      {
+        "id": "play-8",
+        "kind": "button",
+        "label": "Play",
+        "index": 7
+      },
+      {
+        "id": "rank-9",
+        "kind": "button",
+        "label": "Rank",
+        "index": 8
+      },
+      {
+        "id": "archive-10",
+        "kind": "button",
+        "label": "Archive",
+        "index": 9
+      },
+      {
+        "id": "profile-11",
+        "kind": "button",
+        "label": "Profile",
+        "index": 10
+      }
+    ]
+  },
+  {
+    "screenId": "35b12748a6364a798d95a3fff3051f75",
+    "title": "Game Options (Settings)",
+    "componentName": "GameOptionsSettings",
+    "file": "src/screens/GameOptionsSettings.tsx",
+    "buttons": 7,
+    "inputs": 3,
+    "links": 0,
+    "actions": [
+      {
+        "id": "back-1",
+        "kind": "button",
+        "label": "BACK",
+        "index": 0
+      },
+      {
+        "id": "1-2",
+        "kind": "button",
+        "label": "1",
+        "index": 1
+      },
+      {
+        "id": "5-3",
+        "kind": "button",
+        "label": "5",
+        "index": 2
+      },
+      {
+        "id": "10-4",
+        "kind": "button",
+        "label": "10",
+        "index": 3
+      },
+      {
+        "id": "15-5",
+        "kind": "button",
+        "label": "15",
+        "index": 4
+      },
+      {
+        "id": "standard-6",
+        "kind": "button",
+        "label": "STANDARD",
+        "index": 5
+      },
+      {
+        "id": "alternative-7",
+        "kind": "button",
+        "label": "ALTERNATIVE",
+        "index": 6
+      }
+    ]
+  }
+]
